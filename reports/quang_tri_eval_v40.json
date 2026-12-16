@@ -1,0 +1,76 @@
+{
+  "overall_wer": 30.95,
+  "overall_cer": 19.2,
+  "details": [
+    {
+      "file": "007_user.wav",
+      "reference": "quả táo tiếng anh là gì quả táo tiếng anh là gì quả táo tiếng anh là gì",
+      "prediction": "Quà tảo điểm anh là gì? Quà tảo điểm anh là gì? Quà tảo điểm anh là gì?",
+      "wer": 50.0,
+      "cer": 25.35
+    },
+    {
+      "file": "010_user.wav",
+      "reference": "quả táo trong tiếng anh là gì",
+      "prediction": "Quạt, tao không biết anh đang đi.",
+      "wer": 85.71,
+      "cer": 51.72
+    },
+    {
+      "file": "016_user.wav",
+      "reference": "quả táo trong tiếng anh là gì",
+      "prediction": "Quả táo trong tiếng Anh là gì?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "file": "025_user.wav",
+      "reference": "quả táo trong tiếng anh là gì",
+      "prediction": "Quả táo trong tiếng Anh là gì?",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "file": "028_user.wav",
+      "reference": "cái bàn trong tiếng anh là gì",
+      "prediction": "Bạn đóng tiếng Anh là gì?",
+      "wer": 42.86,
+      "cer": 27.59
+    },
+    {
+      "file": "029_user.wav",
+      "reference": "cây xanh giúp ích gì cho môi trường",
+      "prediction": "Cây xanh giúp ích gì cho môi trường vậy?",
+      "wer": 12.5,
+      "cer": 11.43
+    },
+    {
+      "file": "031_user.wav",
+      "reference": "cái bàn trong tiếng anh là gì",
+      "prediction": "Cái ban trong tiếng Anh là gì?",
+      "wer": 14.29,
+      "cer": 3.45
+    },
+    {
+      "file": "034_user.wav",
+      "reference": "cái bàn trong tiếng anh là gì",
+      "prediction": "Ban công việc là gì?",
+      "wer": 71.43,
+      "cer": 55.17
+    },
+    {
+      "file": "035_user.wav",
+      "reference": "hôm nay tôi muốn học về môi trường",
+      "prediction": "Hôm nay tôi học về môi trường.",
+      "wer": 12.5,
+      "cer": 14.71
+    },
+    {
+      "file": "069_user.wav",
+      "reference": "cây xanh giúp ích gì cho môi trường",
+      "prediction": "Cây xanh giúp ích gì cho môi trường?",
+      "wer": 0.0,
+      "cer": 0.0
+    }
+  ]
+}

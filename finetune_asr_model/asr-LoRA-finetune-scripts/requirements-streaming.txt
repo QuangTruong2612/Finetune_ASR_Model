@@ -1,0 +1,2 @@
+# Installs the vLLM backend pinned by qwen-asr 0.0.6 (vllm==0.14.0).
+qwen-asr[vllm]==0.0.6

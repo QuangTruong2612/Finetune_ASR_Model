@@ -1,0 +1,73 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Caches & virtual environments
+.cache/
+.pytest_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+__MACOSX/
+
+# Logs and temporary files
+*.log
+*.tmp
+logs/
+temp_report_*.html
+
+# ==========================================================
+# STRICT DATA & MODEL WEIGHT EXCLUSIONS (NEVER PUSH TO GIT)
+# ==========================================================
+data/
+data-for-Qwen3-ASR-v3.1/
+finetune_asr_model/Datasets/
+archives/
+model_qwen3_asr_*/
+qwen3asr_*_results/
+continued_finetune_v40/
+**/checkpoint-*
+**/checkpoints/
+
+# Media, datasets, archives, and model weight binaries
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.jsonl
+*.csv
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Local working documents, legacy non-v4.0 reports, and unrelated notebooks
+*.docx
+*.ipynb
+reports/bao_cao_finetune_asr_v3.7.md
+reports/Bao_Cao_Ket_Qua_ASR_v3.7.pdf
