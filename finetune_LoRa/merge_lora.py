@@ -54,6 +54,12 @@ def merge_lora_checkpoint(
 
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
+    # Sanitize generation_config for transformers>=4.57 strict validation (do_sample=False with temperature=1e-6)
+    gen_cfg = getattr(merged_model, "generation_config", None)
+    if gen_cfg is not None and not getattr(gen_cfg, "do_sample", False):
+        gen_cfg.temperature = None
+        gen_cfg.top_p = None
+        gen_cfg.top_k = None
     merged_model.save_pretrained(str(out_path), safe_serialization=True)
     processor.save_pretrained(str(out_path))
     print(f"Standalone merged model saved to {out_path}")

@@ -97,7 +97,7 @@ python3 evaluation/evaluate_jsonl.py \
 python3 evaluation/evaluate_files.py \
   --model_path outputs/full_sft_0.6b/final_model \
   --audio_dir data/test_quang_tri \
-  --gt_jsonl data/test_quang_tri/metadata.jsonl
+  --gt_jsonl data/test_quang_tri/ground_truth.jsonl
 
 # 3. Streaming benchmark + Real-Time Factor (yêu cầu vLLM + model standalone/merged)
 python3 evaluation/evaluate_streaming.py \

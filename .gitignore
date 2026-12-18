@@ -72,3 +72,8 @@ continued_finetune_v40/
 *.ipynb
 reports/bao_cao_finetune_asr_v3.7.md
 reports/Bao_Cao_Ket_Qua_ASR_v3.7.pdf
+
+keys/
+
+HD.md
+image/
