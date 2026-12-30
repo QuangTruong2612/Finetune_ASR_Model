@@ -1,0 +1,11 @@
+requests>=2.31.0
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.1
+librosa>=0.10.1
+praat-parselmouth>=0.4.4
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+
+# Tùy chọn: Chỉ cài nếu muốn dùng VieNeu Voice Cloning chạy local (miễn phí, không cần API key)
+# pip install vieneu

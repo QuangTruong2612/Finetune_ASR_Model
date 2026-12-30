@@ -74,6 +74,13 @@ reports/bao_cao_finetune_asr_v3.7.md
 reports/Bao_Cao_Ket_Qua_ASR_v3.7.pdf
 
 keys/
+.env
+create_data/.env
+create_data/output/
+create_data/ref_voices/
+create_data/real_ambience_bank/
+create_data/noise_bank/
 
 HD.md
 image/
+reports/

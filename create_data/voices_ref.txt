@@ -1,0 +1,23 @@
+# Danh sách 19 giọng Miền Trung trên VieNeu Cloud API (tự động lọc từ region=central)
+# Bạn có thể xóa bớt giọng không thích hoặc thêm voice_id bạn tự clone vào dưới đây (mỗi dòng 1 mã giọng).
+# Định dạng: <voice_id> | <tỉnh/vùng>   # ghi chú
+
+trung-dung  | BinhDinh     # Nam · Miền Trung (Bình Định) · Gần gũi
+thanh-sen   | HaTinh       # Nữ · Miền Trung (Hà Tĩnh) · Gần gũi, quen thuộc
+duy-dung    | ThuaThienHue # Nam · Giọng Huế
+hai-vu      | ThuaThienHue # Nam · Giọng Huế
+huu-phong   | ThuaThienHue # Nam · Giọng Huế
+huy-hoang   | ThuaThienHue # Nam · Giọng Huế
+linh-bang   | ThuaThienHue # Nữ · Giọng Huế
+phuong-hoa  | ThuaThienHue # Nữ · Giọng Huế
+trung-huy   | ThuaThienHue # Nam · Giọng Huế
+van-ly      | ThuaThienHue # Nữ · Giọng Huế
+viet-thai   | ThuaThienHue # Nam · Giọng Huế
+xuan-lam    | ThuaThienHue # Nữ · Giọng Huế
+trung-anh   | ThuaThienHue # Nam · Huế chững chạc, nhấn nhá, nhanh
+yen-nhi-hue | ThuaThienHue # Nữ · Huế tự nhiên, ấm áp
+ha-tuyen-an | Central      # Nữ · Miền Trung · Tự nhiên
+hai-cong    | Central      # Nam · Miền Trung · Tự nhiên
+hoang-son   | Central      # Nam · Miền Trung · Tự nhiên
+hung-son    | Central      # Nam · Miền Trung · Tự nhiên
+man-huynh   | Central      # Nữ · Miền Trung · Tự nhiên
