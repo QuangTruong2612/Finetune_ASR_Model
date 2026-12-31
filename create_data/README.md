@@ -1,25 +1,28 @@
-# `create_data`: Pipeline 1 Câu → 1 Ref → 1 File `wave_final` (ASR Miền Trung)
+# `create_data`: Pipeline 1 Câu → 1 Giọng Ref → 1 File `wave_final` (ASR Miền Trung)
 
 Luồng chuẩn hóa dữ liệu ASR tiếng Việt **Miền Trung**:
 
-1. Đọc danh sách câu đầu vào (`.txt`, `.jsonl`, hoặc `.csv`).
-2. Duyệt từng câu → lấy **đúng 1 ref voice duy nhất** (**1 ref chỉ dùng để tạo tối đa 1 file wave**).
-3. Gọi TTS API / SDK (`vieneu_api`, `vieneu_local`, hoặc `vbee`) tạo audio thô trong RAM (**không** lưu file thô thứ 2).
+1. Đọc file danh sách câu đầu vào `prompts.txt` (hỗ trợ dạng `1. nội dung câu`, `.txt` thuần, `.jsonl`, hoặc `.csv`).
+2. Duyệt từng câu → bốc **1 giọng ref** từ `voices_ref.txt` (xoay vòng ngẫu nhiên đều danh sách giọng).
+3. Gọi TTS API (`vieneu_api` hoặc `vbee`) tạo audio thô trong RAM (**không** lưu file thô thứ 2).
 4. Xử lý ngẫu nhiên theo tần suất qua `augment_audio.py`: kéo ngắn–dài Praat TD-PSOLA + méo giọng đủ kiểu + trộn đa lớp tạp âm đời thực với **tỷ lệ giọng/tạp âm chuẩn kiểu ghi âm** (giọng không to đè noise quá nhiều).
-5. Xuất **đúng 1 file `wave_final` duy nhất** cho mỗi câu (`<out_dir>/<sample_id>.wav`) + `manifest.jsonl` chuẩn `Qwen3-ASR`.
+5. Xuất **đúng 1 file `wave_final` duy nhất** cho mỗi câu (`<out_dir>/utt_00001.wav`, ...) + `manifest.jsonl` chuẩn `Qwen3-ASR`.
 
 ---
 
 ## 1. Cấu trúc thư mục
 
-| File / Thư mục                | Chức năng                                                                                                                                                                                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tts_providers.py`            | Client gọi **VieNeu Cloud API** (`vieneu_api`), **VieNeu Local Clone SDK** (`vieneu_local`), và **Vbee API** (`vbee`)                                                                                                         |
-| `extract_reference_voices.py` | Trích lọc giọng Miền Trung nặng thật (chỉ từ tập `train` của `ViMD`) vào `ref_voices/`                                                                                                                                        |
-| `augment_audio.py`            | Bộ augment theo tần suất: kéo ngắn–dài Praat + 6 kiểu méo giọng + 0–4 lớp tạp âm cân bằng kiểu ghi âm                                                                                                                         |
-| `generate_dataset.py`         | Script chính chạy chuẩn **1 câu → 1 ref (dùng 1 lần) → 1 file `wave_final` duy nhất**                                                                                                                                         |
-| `noise_bank/`                 | Kho tạp âm đời thực đa dạng 6 nhóm: quán cà phê (`demand_cafe`), đám đông (`ambient_noise_audio`), giao thông (`esc50_traffic`), thiên nhiên (`esc50_nature`), sinh hoạt trong nhà (`esc50_home`), động vật (`esc50_animals`) |
-| `ref_voices/`                 | Các giọng mẫu Miền Trung thật đã trích từ `ViMD/train`                                                                                                                                                                        |
+| File / Thư mục | Chức năng |
+|---|---|
+| `.env.example` | File mẫu biến môi trường **không chứa key** (đẩy lên Git). Khi chạy trên máy mới, copy thành `.env` rồi điền API key |
+| `.env` | File chứa API key thật trên máy local (đã chặn trong `.gitignore`, **không** đẩy lên Git) |
+| `prompts.txt` | File danh sách câu đầu vào (hỗ trợ đánh số `1. nội dung câu`, tự tách số trước khi đọc TTS) |
+| `voices_ref.txt` | Danh sách mã giọng Miền Trung trên API (đã điền sẵn 19 giọng Miền Trung của VieNeu; mỗi dòng 1 mã giọng) |
+| `tts_providers.py` | Client gọi **VieNeu Cloud API** (`vieneu_api`), **VieNeu Local Clone SDK** (`vieneu_local`), và **Vbee API** (`vbee`) |
+| `augment_audio.py` | Bộ augment theo tần suất: kéo ngắn–dài Praat + 6 kiểu méo giọng + 0–4 lớp tạp âm cân bằng kiểu ghi âm |
+| `generate_dataset.py` | Script chính chạy chuẩn **1 câu → 1 giọng ref → 1 file `wave_final` duy nhất** |
+| `extract_reference_voices.py` | (Tùy chọn) Trích giọng mẫu Miền Trung thật từ `ViMD/train` để phục vụ Voice Cloning |
+| `noise_bank/` | Kho tạp âm đời thực 238 file chia 6 nhóm (`demand_cafe`, `ambient_noise_audio`, `esc50_traffic`, `esc50_nature`, `esc50_home`, `esc50_animals`) |
 
 ---
 
@@ -33,27 +36,47 @@ Luồng chuẩn hóa dữ liệu ASR tiếng Việt **Miền Trung**:
 
 ---
 
-## 3. Lệnh chạy chuẩn
+## 3. Hướng dẫn cài đặt & chạy chuẩn
+
+### Bước 1: Cài thư viện và tạo file `.env` từ `.env.example`
 
 ```powershell
 cd E:\Finetune_ASR\create_data
+pip install -r requirements.txt
 
-# 1. Xem danh sách mã giọng Miền Trung trên API (nếu cần tra mã để điền vào voices_ref.txt):
+# Copy file mẫu .env.example thành .env (chỉ làm 1 lần trên máy mới):
+Copy-Item .env.example .env      # PowerShell (Windows)
+# hoặc: cp .env.example .env     # Git Bash / Linux / macOS
+```
+Sau đó mở file `.env` vừa tạo và điền `VIENEU_API_KEY` (hoặc `VBEE_ACCESS_TOKEN` + `VBEE_APP_ID`).
+
+### Bước 2: Chuẩn bị câu (`prompts.txt`) và giọng (`voices_ref.txt`)
+
+- Viết các câu vào `prompts.txt` theo dạng đánh số `1. nội dung câu` (code tự bỏ số trước khi đọc TTS và dùng số đó đặt tên file `utt_00001.wav`).
+- Chỉnh danh sách mã giọng Miền Trung trong `voices_ref.txt` (có thể tra mã trực tiếp từ API):
+
+```powershell
+# Tra danh sách giọng Miền Trung trên VieNeu hoặc Vbee:
+C:\Python312\python.exe tts_providers.py --provider vieneu_api --list_voices --only_central
 C:\Python312\python.exe tts_providers.py --provider vbee --list_voices --only_central
-C:\Python312\python.exe tts_providers.py --provider vieneu_api --list_voices
+```
 
-# 2. Điền danh sách mã giọng vào `voices_ref.txt` (mỗi dòng 1 mã giọng), rồi chạy:
-#    (1 câu trong prompts.txt -> bốc 1 giọng trong voices_ref.txt -> gọi API -> xử lý -> ĐÚNG 1 file wave_final)
+### Bước 3: Chạy tạo dữ liệu (`N` câu → đúng `N` file `wave_final`)
+
+```powershell
+# Dùng VieNeu Cloud API:
 C:\Python312\python.exe generate_dataset.py `
-  --provider vbee `
-  --prompts <file_cau.txt> `
+  --provider vieneu_api `
+  --prompts prompts.txt `
   --voices_file voices_ref.txt `
   --out_dir output\central_final
 
-# Hoặc dùng VieNeu Cloud API (đổi --provider thành vieneu_api):
+# Hoặc dùng Vbee API (đổi --provider thành vbee):
 C:\Python312\python.exe generate_dataset.py `
-  --provider vieneu_api `
-  --prompts <file_cau.txt> `
+  --provider vbee `
+  --prompts prompts.txt `
   --voices_file voices_ref.txt `
   --out_dir output\central_final
 ```
+
+*(Script có sẵn cơ chế resume: nếu dừng giữa chừng và chạy lại lệnh trên, các câu đã có file `.wav` trong `output\central_final` sẽ được bỏ qua tự động, không gọi lại API.)*
